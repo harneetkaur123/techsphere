@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description/>
+        <field>quantity_used</field>
+        <global>true</global>
+        <isolate_script>true</isolate_script>
+        <messages/>
+        <name>4.3 quantity reference</name>
+        <order/>
+        <script><![CDATA[function onChange(control, oldValue, newValue, isLoading, isTemplate) {
+    if (isLoading || newValue === '') {
+        return;
+    }
+
+    g_form.getReference('inventory', function(inven) {
+        if (newValue > inven.current_available_stock) {
+            g_form.addErrorMessage("quantity used must not exceed avaliable stock");
+            g_form.clearValue('quantity_used');
+        }
+    });
+
+    //Type appropriate comment here, and begin script below
+
+}]]></script>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-19 06:47:36</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>19d7b1e153be4f1096a275e0a0490e01</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>4.3 quantity reference</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sys_script_client_19d7b1e153be4f1096a275e0a0490e01</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-19 06:47:36</sys_updated_on>
+        <table>x_2180980_techsp_0_service_job</table>
+        <type>onChange</type>
+        <ui_type>10</ui_type>
+        <view/>
+    </sys_script_client>
+</record_update>

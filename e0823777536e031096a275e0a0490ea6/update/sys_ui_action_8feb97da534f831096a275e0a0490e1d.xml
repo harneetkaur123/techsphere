@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_action">
+    <sys_ui_action action="INSERT_OR_UPDATE">
+        <action_name>ui_action</action_name>
+        <active>true</active>
+        <client>false</client>
+        <client_script_v2><![CDATA[function onClick(g_form) {
+
+}]]></client_script_v2>
+        <comments/>
+        <condition>current.state==3||current.state==4||current.state==7</condition>
+        <form_action>true</form_action>
+        <form_button>true</form_button>
+        <form_button_icon/>
+        <form_button_v2>false</form_button_v2>
+        <form_context_menu>false</form_context_menu>
+        <form_link>false</form_link>
+        <form_menu_button_v2>false</form_menu_button_v2>
+        <form_style/>
+        <format_for_configurable_workspace>false</format_for_configurable_workspace>
+        <hint/>
+        <isolate_script>false</isolate_script>
+        <list_action>false</list_action>
+        <list_banner_button>false</list_banner_button>
+        <list_button>false</list_button>
+        <list_button_icon/>
+        <list_choice>false</list_choice>
+        <list_context_menu>false</list_context_menu>
+        <list_link>false</list_link>
+        <list_save_with_form_button>false</list_save_with_form_button>
+        <list_style/>
+        <messages/>
+        <name>followUp</name>
+        <onclick/>
+        <order>100</order>
+        <script><![CDATA[function creatingChild() {
+
+    var gr = new GlideRecord('x_2180980_techsp_0_work_orders');
+    gr.initialize();
+    gr.setValue('parentt', current.sys_id);
+    gr.setValue('priority', current.priority);
+    gr.setValue('short_description', 'Follow-up');
+    gr.setValue('companyy', current.companyy);
+    gr.setValue('contractt', current.contractt);
+    var childRecord = gr.insert();
+    
+	var record = new GlideRecord('x_2180980_techsp_0_work_orders');
+    if(record.get(childRecord)) {
+        current.setValue('description', 'Follow-up Work Order generated: ' + record.number);
+		current.update();
+    }
+
+    action.setRedirectURL(record);
+}
+creatingChild();]]></script>
+        <show_form_icon_only>false</show_form_icon_only>
+        <show_insert>true</show_insert>
+        <show_list_icon_only>false</show_list_icon_only>
+        <show_multiple_update>false</show_multiple_update>
+        <show_query>false</show_query>
+        <show_update>true</show_update>
+        <sys_class_name>sys_ui_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-03 08:10:10</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>8feb97da534f831096a275e0a0490e1d</sys_id>
+        <sys_mod_count>20</sys_mod_count>
+        <sys_name>followUp</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sys_ui_action_8feb97da534f831096a275e0a0490e1d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-09-03 12:12:59</sys_updated_on>
+        <table>x_2180980_techsp_0_work_orders</table>
+        <ui11_compatible>true</ui11_compatible>
+        <ui16_compatible>false</ui16_compatible>
+    </sys_ui_action>
+</record_update>

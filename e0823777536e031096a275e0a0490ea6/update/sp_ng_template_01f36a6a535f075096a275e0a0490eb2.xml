@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_ng_template">
+    <sp_ng_template action="INSERT_OR_UPDATE">
+        <id>test</id>
+        <sp_widget display_value="timeout">ef6f5222535f075096a275e0a0490e18</sp_widget>
+        <sys_class_name>sp_ng_template</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-16 08:58:14</sys_created_on>
+        <sys_id>01f36a6a535f075096a275e0a0490eb2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>test</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sp_ng_template_01f36a6a535f075096a275e0a0490eb2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-09-16 08:58:14</sys_updated_on>
+        <template><![CDATA[<h1>hii</h1>
+<button>open</button>]]></template>
+    </sp_ng_template>
+</record_update>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_2180980_techsp_0.demo</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>demo</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var demo = Class.create();
+demo.prototype = {
+    initialize: function() {},
+    dem: function(current) {
+
+        return 'current_status=active^end_date>javascript:gs.endOfToday()^company=' +current.getValue('companyy');
+
+    },
+    type: 'demo'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-24 13:42:03</sys_created_on>
+        <sys_id>b5388157537acb5096a275e0a0490ed9</sys_id>
+        <sys_mod_count>18</sys_mod_count>
+        <sys_name>demo</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sys_script_include_b5388157537acb5096a275e0a0490ed9</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-25 06:26:58</sys_updated_on>
+    </sys_script_include>
+</record_update>

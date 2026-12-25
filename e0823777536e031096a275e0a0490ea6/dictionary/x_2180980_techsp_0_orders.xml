@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="d293408853fe031096a275e0a0490e87" label="orders" max_length="40" name="x_2180980_techsp_0_orders" type="collection">
+        <element calculation="(function calculatedFieldValue(current) {&#13;&#10;&#13;&#10;&#9;// Add your code here&#13;&#10;&#9;if(current.equipment != ''){&#13;&#10;        return current.equipment.price_per_unit;&#13;&#10;&#9;}  // return the calculated value&#13;&#10;  return 0;&#13;&#10;})(current);" label="cost per unit" max_length="40" name="cost_per_unit" type="currency" virtual="true"/>
+        <element label="order Date" max_length="40" name="order_date" type="glide_date"/>
+        <element label="vendor Name" max_length="32" name="vendor_name" reference="x_2180980_techsp_0_vendor" type="reference"/>
+        <element label="Total order cost" max_length="40" name="total_order_cost" type="currency"/>
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element choice="1" label="status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="received" sequence="0" value="received"/>
+                <element inactive="true" inactive_on_update="true" label="ordered" sequence="0" value="ordered"/>
+                <element inactive_on_update="false" label="requested" sequence="2" value="requested"/>
+                <element inactive_on_update="false" label="cancelled" sequence="1" value="cancelled"/>
+                <element inactive="true" inactive_on_update="true" label="shipped" sequence="1" value="shipped"/>
+                <element inactive_on_update="false" label="approved" sequence="3" value="approved"/>
+            </choice>
+        </element>
+        <element label="Actual Delivery Date" max_length="255" name="actual_delivery_date" type="glide_date"/>
+        <element label="Quantity" max_length="40" name="quantity" type="string"/>
+        <element label="equipment" max_length="32" name="equipment" reference="x_2180980_techsp_0_inventory" type="reference"/>
+        <element label="Expected Delivery" max_length="40" name="expected_delivery" type="glide_date"/>
+        <index name="index">
+            <element name="equipment"/>
+        </index>
+        <index name="index2">
+            <element name="vendor_name"/>
+        </index>
+    </element>
+</database>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+    <sysauto_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>false</advanced>
+        <business_calendar/>
+        <condition/>
+        <conditional>false</conditional>
+        <entered_run_end/>
+        <entered_run_start/>
+        <entered_time>1970-01-01 00:00:00</entered_time>
+        <max_drift/>
+        <name>assignment2</name>
+        <offset/>
+        <offset_type>0</offset_type>
+        <repeat_every/>
+        <run_as display_value="">6816f79cc0a8016401c5a33be04be441</run_as>
+        <run_as_tz/>
+        <run_dayofmonth>1</run_dayofmonth>
+        <run_dayofweek>1</run_dayofweek>
+        <run_daysofweek/>
+        <run_end/>
+        <run_month>1</run_month>
+        <run_period/>
+        <run_start/>
+        <run_time>1969-12-31 18:30:00</run_time>
+        <run_type>daily</run_type>
+        <run_weekinmonth>1</run_weekinmonth>
+        <script><![CDATA[var work_order = new GlideRecord('x_2180980_techsp_0_work_orders');
+work_order.addEncodedQuery('state=-5^ORstate=1^ORstate=2^assigne_a_technicianISNOTEMPTY');
+work_order.query();
+var obj = {};
+var no =0;
+while (work_order.next()) {
+    var sys_id = work_order.assigne_a_technician.getValue();
+    if (obj[sys_id]) {
+        obj[sys_id] = obj[sys_id] + 1;
+    } else {
+        obj[sys_id] = 1;
+    }
+}
+for (var key in obj) {
+    if (obj[key] > 3) {
+        var work = new GlideRecord('x_2180980_techsp_0_work_orders');
+        work.addEncodedQuery('state=1^ORstate=-5^ORstate=2^assigne_a_technicianISNOTEMPTY');
+        work.addQuery('assigne_a_technician', key);
+        work.setLimit(obj[key] - 3);
+        work.query();
+        while (work.next()) {
+            var group = new GlideRecord('sys_user_group');
+            group.addQuery('name', work.getValue('category'));
+            group.query();
+
+            if (group.next()) {
+                var grmember = new GlideRecord('sys_user_grmember');
+                grmember.addQuery('group', group.getUniqueValue());
+                grmember.query();
+                while (grmember.next()) {
+                    console.log('member', grmember.getDisplayValue('user'));
+                    var gruser = grmember.user.getValue();
+                    if (grmember.user == key) continue;
+
+                    if (Object.hasOwn(obj, gruser)) {
+                        var count = obj[gruser];
+                        console.log("count " + count + " member = " + grmember.getDisplayValue('user'));
+                        if (count < 3) {
+                            work.setValue('assigne_a_technician', gruser);
+							work.update();
+                            obj[gruser] = obj[gruser] + 1;
+                            obj[key] = obj[key] - 1;
+                            break;
+                        }
+                    } else {
+                        work.setValue('assigne_a_technician', gruser);
+						work.update();
+						obj[gruser] = no+1;
+                        break;
+                    }
+
+                }
+            }
+            // console.log("category name " + work.getValue('category'));
+            // console.log('work order remaining = ' + work.getValue('number'));
+        }
+
+
+
+    }
+
+}
+// console.log(obj);]]></script>
+        <sys_class_name>sysauto_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-26 13:51:22</sys_created_on>
+        <sys_id>9ff9367f53f6039096a275e0a0490e8c</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>assignment2</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sysauto_script_9ff9367f53f6039096a275e0a0490e8c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-27 06:33:15</sys_updated_on>
+        <time_zone>Asia/Kolkata</time_zone>
+        <upgrade_safe>false</upgrade_safe>
+    </sysauto_script>
+</record_update>

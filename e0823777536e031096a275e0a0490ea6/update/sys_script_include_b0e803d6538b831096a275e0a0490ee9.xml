@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2180980_techsp_0.createorder</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>createorder</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var createorder = Class.create();
+createorder.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+    order: function() {
+        var quantity = this.getParameter('sysparm_quantity');
+        var inventory = this.getParameter('sysparm_inv');
+        var gr = new GlideRecord('x_2180980_techsp_0_orders');
+        gr.addQuery('equipment', inventory);
+        gr.query();
+
+        if (gr.hasNext()) {
+            return false;
+        } else {
+            gr.initialize();
+            gr.setValue('equipment', inventory);
+            gr.setValue('status', 'requested');
+            gr.setValue('quantity', quantity);
+            gr.insert();
+            return true;
+        }
+
+    },
+    type: 'createorder'
+});]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-03 06:45:02</sys_created_on>
+        <sys_id>b0e803d6538b831096a275e0a0490ee9</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>createorder</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sys_script_include_b0e803d6538b831096a275e0a0490ee9</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-09-03 06:51:24</sys_updated_on>
+    </sys_script_include>
+</record_update>

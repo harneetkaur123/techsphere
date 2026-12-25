@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function($scope) {
+  /* widget controller */
+  var c = this;
+	$scope.totalInc = $scope.data.rec.length;
+	$scope.maxInc=10;
+	$scope.currentIndex=0;
+	$scope.pageNumber=Math.ceil($scope.totalInc/$scope.maxInc);
+	$scope.currentPage=0;
+	
+	$scope.pagechange=function(index){
+		$scope.currentPage=index;
+		if(index == 0){
+			$scope.currentIndex =0;
+		}
+		else{
+			$scope.currentIndex = $scope.maxInc * index;
+		}
+	}
+	$scope.isActive = function(index){
+		if($scope.currentPage == index){
+			return 'active';
+		}
+		else {
+			return '';
+		}
+	}
+	
+	$scope.getNumber=function(){
+		return new Array($scope.pageNumber);
+	}
+	
+	
+	$scope.showfilter="";
+	$scope.reverse=false;
+	$scope.sortList =$scope.data.fieldList[0];
+	
+	$scope.sort= function(key){
+		$scope.sortList = key;
+		$scope.reverse = !$scope.reverse;
+	}
+};
+
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>#dataTable{
+  width:100%;
+}
+
+#dataTable th,#dataTable td{
+  border:1px solid #ddd;
+  padding:6px;
+}
+
+#dataTable tr:nth-child(even){
+ background-color:#f2f2f2;
+}
+
+#dataTable th{
+background-color:#04AA6D;
+  color:#fff;
+}
+
+.assending:after{
+ content:'\25b2';
+}
+
+.descending:after{
+  content:'\25bc';
+}
+</css>
+        <data_table>sp_instance_table</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list>title,table,filter</field_list>
+        <has_preview>false</has_preview>
+        <id>custom_list</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>custom List</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* populate the 'data' object */
+  /* e.g., data.table = $sp.getValue('table'); */
+	data.rec=[];
+  data.table=$sp.getValue('table');
+	data.query=$sp.getValue('filter');
+	data.fieldList =['number','short_description','caller_id','priority'];
+	data.header = ['number','Short description','Caller','Priority'];
+	
+	var gr = new GlideRecord(data.table);
+	gr.addEncodedQuery(data.query);
+	gr.query();
+	
+	while(gr.next()){
+		var json ={};
+		for(var i = 0;i<data.fieldList.length;i++){
+		json[data.fieldList[i]] = gr.getDisplayValue(data.fieldList[i]);	
+		}
+		json.sys_id = gr.getValue('sys_id');
+		data.rec.push(json);
+	}
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-16 12:21:26</sys_created_on>
+        <sys_id>94a2d32a53d3475096a275e0a0490e8c</sys_id>
+        <sys_mod_count>45</sys_mod_count>
+        <sys_name>custom List</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sp_widget_94a2d32a53d3475096a275e0a0490e8c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-09-17 08:37:01</sys_updated_on>
+        <template><![CDATA[<div class="container">
+<!-- your widget template -->
+  <ul class="pagination">
+    <li ng-repeat="i in getNumber() track by $index" ng-class="isActive($index)" ng-click="pagechange($index)"><a>{{$index+1}}</a></li>
+  </ul><br/>
+  <input type="text" ng-model="showfilter" />
+  <table id ='dataTable'>
+    <tr>
+      <th ng-repeat="x in data.header" ng-click="sort(data.fieldList[$index])">
+         {{x}}
+        <span class="assending" ng-show="(sortList == data.fieldList[$index] && reverse == false)"></span>
+        <span class="descending"  ng-show="(sortList == data.fieldList[$index] && reverse == true)"></span>
+      </th>
+    </tr>
+    <tr  ng-repeat="c in data.rec | orderBy :sortList:reverse |filter:showfilter | limitTo:maxInc:currentIndex" >
+      <td ng-repeat="cal in data.fieldList">
+        {{c[cal]}}
+      </td>
+    </tr>
+  </table>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>94a2d32a53d3475096a275e0a0490e8c</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-16 12:21:26</sys_created_on>
+        <sys_id>50a2d32a53d3475096a275e0a0490e92</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-09-16 12:21:26</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

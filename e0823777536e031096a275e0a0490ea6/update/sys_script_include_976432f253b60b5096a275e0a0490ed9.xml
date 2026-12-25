@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_2180980_techsp_0.vendorReliablity</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>vendorReliablity</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var vendorReliablity = Class.create();
+vendorReliablity.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+    reliablity: function() {
+        var vendor = this.getParameter('sysparm_vendor');
+        var gr = new GlideRecord('x_2180980_techsp_0_orders');
+        gr.addQuery('vendor_name', vendor);
+		gr.addQuery('status','received');
+        gr.query();
+        var total = 0;
+        var part=0;
+            var Actualdelivery = new GlideDate();
+            var expectedelivery = new GlideDate();
+
+
+        while (gr.next()) {
+            total++;
+            Actualdelivery.setValue(gr.getValue('actual_delivery_date'));
+            expectedelivery.setValue(gr.getValue('expected_delivery'));
+            // var actualTime = gr.getValue('actual_delivery_date');
+            // var expectedTime = gr.getValue('expected_delivery');
+            if (Actualdelivery.compareTo(expectedelivery) < 0) {
+               part++;
+            }
+			var percent = Math.floor((part/total)*100);
+        }
+        return percent;
+    },
+    type: 'vendorReliablity'
+});]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-23 08:17:09</sys_created_on>
+        <sys_id>976432f253b60b5096a275e0a0490ed9</sys_id>
+        <sys_mod_count>11</sys_mod_count>
+        <sys_name>vendorReliablity</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sys_script_include_976432f253b60b5096a275e0a0490ed9</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-23 09:39:06</sys_updated_on>
+    </sys_script_include>
+</record_update>

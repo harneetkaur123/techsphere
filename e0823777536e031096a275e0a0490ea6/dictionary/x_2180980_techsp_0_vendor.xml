@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="ade2a23e53f20b5096a275e0a0490e8f" label="vendor" max_length="40" name="x_2180980_techsp_0_vendor" type="collection">
+        <element display="true" label="Vendor Name" max_length="40" name="vendor_name" type="string"/>
+    </element>
+</database>

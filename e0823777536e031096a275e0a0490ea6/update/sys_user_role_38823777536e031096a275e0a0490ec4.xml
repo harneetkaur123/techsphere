@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="INSERT_OR_UPDATE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description>Default admin role</description>
+        <elevated_privilege>false</elevated_privilege>
+        <encryption_context/>
+        <federated_id>0x+G7zNtd9MIzgUNTmDqDwLsBjAASd4WoNQnJAfAli0=</federated_id>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>x_2180980_techsp_0.admin</name>
+        <scoped_admin>false</scoped_admin>
+        <suffix>admin</suffix>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-14 05:06:02</sys_created_on>
+        <sys_id>38823777536e031096a275e0a0490ec4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2180980_techsp_0.admin</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sys_user_role_38823777536e031096a275e0a0490ec4</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-14 05:06:02</sys_updated_on>
+        <u_checked>false</u_checked>
+    </sys_user_role>
+</record_update>

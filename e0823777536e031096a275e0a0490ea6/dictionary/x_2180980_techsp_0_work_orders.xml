@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="da9f7f3353ee031096a275e0a0490e95" extends="task" label="Work Orders" max_length="40" name="x_2180980_techsp_0_work_orders" type="collection">
+        <element choice="1" label="company size" max_length="40" name="company_size" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Medium" sequence="1" value="Medium"/>
+                <element inactive_on_update="false" label="Large" sequence="2" value="Large"/>
+                <element inactive_on_update="false" label="small" sequence="0" value="small"/>
+            </choice>
+        </element>
+        <element label="Summary" max_length="40" name="summary" type="string"/>
+        <element label="Amount" max_length="40" name="amount" type="currency"/>
+        <element label="start Date" max_length="40" name="start_date" type="glide_date"/>
+        <element label="Companyy" max_length="32" name="companyy" reference="x_2180980_techsp_0_client_companies" type="reference"/>
+        <element label="assigne a technician" max_length="32" name="assigne_a_technician" reference="sys_user" reference_qual="javascript:new technician().tech(current)" type="reference" use_reference_qualifier="advanced"/>
+        <element label="stripe payment id" max_length="40" name="stripe_payment_id" type="string"/>
+        <element choice="1" label="payment status" max_length="40" name="payment_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Payment Pending" sequence="0" value="Payment Pending"/>
+                <element inactive_on_update="false" label="Payment Received" sequence="1" value="Payment Received"/>
+                <element inactive_on_update="false" label="Payment Failed" sequence="2" value="Payment Failed"/>
+            </choice>
+        </element>
+        <element label="parentt" max_length="32" name="parentt" reference="x_2180980_techsp_0_work_orders" type="reference"/>
+        <element label="Contractt" max_length="32" name="contractt" reference="x_2180980_techsp_0_contracts" reference_qual="javascript:new demo().dem(current);" type="reference" use_reference_qualifier="advanced"/>
+        <element label="End Date" max_length="40" name="end_date" type="glide_date"/>
+        <element label="Description" max_length="40" name="descriptio0" type="string"/>
+        <element choice="1" label="category" max_length="40" name="category" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Electrical Technicians" sequence="0" value="Electrical Technicians"/>
+                <element inactive_on_update="false" label="Mechanical Technicians" sequence="1" value="Mechanical Technicians"/>
+                <element inactive_on_update="false" label="Tools/General Technicians" sequence="2" value="Tools/General Technicians"/>
+                <element inactive="true" inactive_on_update="true" label="Electrical" sequence="0" value="electrical"/>
+                <element inactive="true" inactive_on_update="true" label="Tools/General" sequence="2" value="tools_general"/>
+                <element inactive="true" inactive_on_update="true" label="Mechanical" sequence="1" value="mechanical"/>
+            </choice>
+        </element>
+        <element label="stripe Payment Link" max_length="40" name="stripe_payment_link" type="url"/>
+    </element>
+</database>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json,application/xml,text/xml</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri/>
+        <enforce_acl/>
+        <http_method>POST</http_method>
+        <name>Receive Event</name>
+        <operation_script><![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+
+    var responseBody = {};
+    
+    try {
+        var requestBody = request.body.dataString;
+        var payload = JSON.parse(requestBody);
+        
+        var eventType = payload.type; // e.g., "checkout.session.completed" or "payment_intent.payment_failed"
+        var dataObject = payload.data.object;
+
+        // Extract Work Order sys_id from metadata
+        var workOrderSysId = dataObject.metadata ? dataObject.metadata.current.getUniqueValue() : null;
+
+        if (!workOrderSysId) {
+            // Check client_reference_id as backup if metadata wasn't populated directly on payment intent
+            workOrderSysId = dataObject.client_reference_id;
+        }
+
+        if (!workOrderSysId) {
+            gs.error("Stripe Webhook: Missing work_order_sys_id in event metadata.");
+            response.setStatus(400);
+            return response.setBody({ status: "error", message: "Missing work_order_sys_id" });
+        }
+
+        var woGr = new GlideRecord('wm_order');
+        if (!woGr.get(workOrderSysId)) {
+            gs.error("Stripe Webhook: Work Order record not found for sys_id: " + workOrderSysId);
+            response.setStatus(444);
+            return response.setBody({ status: "error", message: "Work Order not found" });
+        }
+
+        // ==========================================
+        // 1. ON SUCCESS: Checkout completed / Payment succeeded
+        // ==========================================
+        if (eventType === 'checkout.session.completed' || eventType === 'payment_intent.succeeded') {
+            
+            // Verify payment status from payload
+            if (dataObject.payment_status === 'paid' || eventType === 'payment_intent.succeeded') {
+                woGr.u_payment_status = 'Payment Received';
+                woGr.update();
+                gs.info("Stripe Webhook: Updated Work Order " + woGr.number + " to Payment Received.");
+            }
+        }
+
+        // ==========================================
+        // 2. ON FAILURE: Payment Failed
+        // ==========================================
+        else if (eventType === 'payment_intent.payment_failed' || eventType === 'checkout.session.async_payment_failed') {
+            
+            woGr.u_payment_status = 'Payment Failed';
+            woGr.update();
+            gs.warn("Stripe Webhook: Payment failed for Work Order " + woGr.number);
+
+            // Trigger Email Warning to Company Contact
+            var contactEmail = woGr.company.primary_contact.email.toString();
+            if (contactEmail) {
+                // Parameters: Event Name, GlideRecord, Recipient Email, Failure Reason
+                var failureReason = dataObject.last_payment_error ? dataObject.last_payment_error.message : "Payment execution failed.";
+                gs.eventQueue('work_order.payment_failed', woGr, contactEmail, failureReason);
+            } else {
+                gs.error("Stripe Webhook: No contact email found for failed payment on " + woGr.number);
+            }
+        }
+
+        response.setStatus(200);
+        return response.setBody({ status: "success" });
+
+    } catch (ex) {
+        gs.error("Stripe Webhook Processing Error: " + ex.getMessage());
+        response.setStatus(500);
+        return response.setBody({ status: "error", message: ex.getMessage() });
+    }
+
+})(request, response);]]></operation_script>
+        <operation_uri>/api/x_2180980_techsp_0/stripe_inbound_webhook/event</operation_uri>
+        <produces>application/json,application/xml,text/xml</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/event</relative_path>
+        <request_example/>
+        <requires_acl_authorization>true</requires_acl_authorization>
+        <requires_authentication>false</requires_authentication>
+        <requires_snc_internal_role>false</requires_snc_internal_role>
+        <short_description/>
+        <support_trailing_slash>false</support_trailing_slash>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-11 13:09:39</sys_created_on>
+        <sys_id>349da94d53570b1096a275e0a0490ecb</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Receive Event</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sys_ws_operation_349da94d53570b1096a275e0a0490ecb</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-10-28 11:35:51</sys_updated_on>
+        <web_service_definition display_value="Stripe Inbound Webhook">6f2d6d0d53570b1096a275e0a0490e28</web_service_definition>
+        <web_service_version/>
+    </sys_ws_operation>
+</record_update>

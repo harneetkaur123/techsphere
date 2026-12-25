@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function(spUtil,$scope) {
+  /* widget controller */
+  var c = this;
+	
+	c.approve = function(name,){
+		if(name == 'approve'){
+				spUtil.addInfoMessage("approved")
+		}
+	  else {
+				spUtil.addInfoMessage("reject")
+		}
+	}
+	
+	spUtil.recordWatch(
+	$scope,
+	"sysapproval_approver",
+	"state=rejected",
+	function(response) {
+		console.log(response);
+		c.server.update();
+	});
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>approval</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>approval</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* populate the 'data' object */
+  /* e.g., data.table = $sp.getValue('table'); */
+  data.obj=[];
+	
+	var gr = new GlideRecord('sysapproval_approver');
+	gr.addEncodedQuery('state=rejected');
+	gr.query();
+	
+	while(gr.next()){
+		var json = {};
+		json.no = gr.getDisplayValue('document_id');
+		data.obj.push(json);
+	}
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-14 10:49:44</sys_created_on>
+        <sys_id>357a244e535fcf1096a275e0a0490e71</sys_id>
+        <sys_mod_count>14</sys_mod_count>
+        <sys_name>approval</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sp_widget_357a244e535fcf1096a275e0a0490e71</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-09-14 11:54:12</sys_updated_on>
+        <template><![CDATA[<div>
+<!-- your widget template -->
+  <div ng-repeat="key in data.obj">
+     <p>
+       {{key.no}}
+    </p>
+   <button style="background-color: green; border: none; color: white; padding: 8px 15px; border-radius: 4px;" ng-click="c.approve('approve')">
+      Approve
+    </button>
+
+    <button style="background-color: red; border: none; color: white; padding: 8px 15px; border-radius: 4px;" ng-click="c.approve('reject')">
+      Reject
+    </button>
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>357a244e535fcf1096a275e0a0490e71</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-14 10:49:44</sys_created_on>
+        <sys_id>397a644e535fcf1096a275e0a0490e62</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-09-14 10:49:44</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

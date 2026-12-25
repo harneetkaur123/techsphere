@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {  /* widget controller */  var c = this;};]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>home_page_title</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>home page title</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* populate the 'data' object */
+  /* e.g., data.table = $sp.getValue('table'); */
+  var user = gs.getUserID();
+	
+	var grUser = new GlideRecord('sys_user');
+	 if(grUser.get(user)){
+		  data.fname = grUser.getValue('first_name');
+		 var task = new GlideRecord('task');
+		  task.addQuery('opened_by',grUser.getValue('sys_id'));
+		 task.orderByDesc('sys_created_on');
+		 task.query();
+		 if(task.next()){
+			  data.no = task.getValue('number');
+		 }
+	 }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-13 07:22:13</sys_created_on>
+        <sys_id>0861b6a1539f0f1096a275e0a0490e0c</sys_id>
+        <sys_mod_count>12</sys_mod_count>
+        <sys_name>home page title</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sp_widget_0861b6a1539f0f1096a275e0a0490e0c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-09-13 09:09:01</sys_updated_on>
+        <template><![CDATA[<div>
+<!-- your widget template -->
+  <h1>
+    hello {{data.fname}} this side {{data.no}};
+  </h1>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>0861b6a1539f0f1096a275e0a0490e0c</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-13 07:22:13</sys_created_on>
+        <sys_id>0861baa1539f0f1096a275e0a0490e1c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-09-13 07:22:13</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_2180980_techsp_0_work_orders</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition table="x_2180980_techsp_0_work_orders">state=3^ORstate=4^ORstate=7^EQ<item display_value="Closed Complete" endquery="false" field="state" goto="false" newquery="false" operator="=" or="false" value="3"/>
+            <item display_value="Closed Incomplete" endquery="false" field="state" goto="false" newquery="false" operator="=" or="true" value="4"/>
+            <item display_value="Closed Skipped" endquery="false" field="state" goto="false" newquery="false" operator="=" or="true" value="7"/>
+            <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </filter_condition>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>7. close state</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+
+
+	// var elements = current.getElements();
+	// var msg = '';
+	// for(var i = 0; i < elements.length; i++){
+	// 	msg += (elements[i].getName() + ' ');
+	// }
+	// gs.addInfoMessage(msg);
+
+
+	// Add your code here
+	if (previous.state == 3 || previous.state == 4 || previous.state == 7) {
+
+		var elements = current.getElements();
+
+        for (var i = 0; i < elements.length; i++) {
+            var name = elements[i].getName();
+
+			if (name != 'description' && name != 'sys_updated_on' && name != 'sys_mod_count') {
+                if (current.getValue(name) != previous.getValue(name)) {
+					gs.addErrorMessage('Closed records cannot be modified. Please reopen the ticket if updates are required');
+					current.setAbortAction(true);
+					gs.addErrorMessage(name);
+					break;
+				}
+            }
+
+        }
+
+    }
+
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-20 07:23:09</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>213b4bfd533a035096a275e0a0490eb3</sys_id>
+        <sys_mod_count>15</sys_mod_count>
+        <sys_name>7. close state</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sys_script_213b4bfd533a035096a275e0a0490eb3</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-20 08:14:15</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=213b4bfd533a035096a275e0a0490eb3"/>
+</record_update>

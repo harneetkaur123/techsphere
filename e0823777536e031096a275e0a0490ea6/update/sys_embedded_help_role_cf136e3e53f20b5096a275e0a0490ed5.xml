@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_embedded_help_role">
+    <sys_embedded_help_role action="INSERT_OR_UPDATE">
+        <order>1000</order>
+        <role display_value="x_2180980_techsp_0.vendor_user" name="x_2180980_techsp_0.vendor_user">be13eef653f20b5096a275e0a0490e3f</role>
+        <sys_class_name>sys_embedded_help_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-23 07:00:54</sys_created_on>
+        <sys_id>cf136e3e53f20b5096a275e0a0490ed5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>be13eef653f20b5096a275e0a0490e3f</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sys_embedded_help_role_cf136e3e53f20b5096a275e0a0490ed5</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-23 07:00:54</sys_updated_on>
+    </sys_embedded_help_role>
+</record_update>

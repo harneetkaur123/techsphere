@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+	c.open= function (id,action){
+		if(action == 'open'){
+			var url ='?id=form&table=x_2180980_techsp_0_work_orders&sys_id='+id;
+			window.open(url,'_blank');
+		}else{
+     c.data.currentIncident =id;
+			c.server.update().than(function(){
+				c.data.currentIncident="";
+			})
+		}
+	}
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.table-container {
+  margin: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* Style the table */
+table {
+  width: 100%;
+  border-collapse: collapse; /* Merges cell borders into a single clean line */
+  margin-top: 15px;          /* Adds space above the table */
+}
+
+/* Add borders and internal padding to cells */
+th, td {
+  border: 1px solid #ccc;
+  padding: 12px;             /* Adds space inside the cells */
+  text-align: left;
+}
+
+/* Optional: Make the header stand out */
+th {
+  background-color: #f4f4f4;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>incident details</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* populate the 'data' object */
+  /* e.g., data.table = $sp.getValue('table'); */
+	if(input && input.currentIncident){
+		var gr = new GlideRecord('x_2180980_techsp_0_work_orders');
+		if(gr.get(input.currentIncident)){
+			 gr.setValue('state',3);
+			gr.update();
+		}
+	}
+   data.inc = [];
+	var grUser = new GlideRecord('x_2180980_techsp_0_work_orders');
+	 grUser.addQuery('assigned_to','0a826bf03710200044e0bfc8bcbe5d7a')
+	 grUser.query();
+	
+	while(grUser.next()){
+		var json = {};
+		 json.num = grUser.getValue('number');
+		json.sd=grUser.getValue('short_description');
+		json.id = grUser.getValue('sys_id');
+		json.key = grUser.getDisplayValue('state');
+		data.inc.push(json);
+	}
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-13 12:46:27</sys_created_on>
+        <sys_id>e19b736d53d74f1096a275e0a0490e21</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>incident details</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sp_widget_e19b736d53d74f1096a275e0a0490e21</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-09-13 12:47:14</sys_updated_on>
+        <template><![CDATA[<div class="table-container">
+<!-- your widget template -->
+  <h1>INCident Details</h1>
+   <p>here are all incident details</p>
+  <table border="1px" >
+     <tr>
+       <th>number</th>
+       <th>short Description</th>
+       <th>state</th>
+       <th>button</th>
+    </tr>
+    <tr ng-repeat="key in data.inc">
+      <td>{{key.num}}</td>
+      <td>{{key.sd}}</td>
+      <td>{{key.key}}</td>
+      <td><button ng-click="c.open(key.id,'open')">open incident</button><button ng-click="c.open(key.id,'close')">close incident</button></td>
+    </tr>
+  </table>
+</div>]]></template>
+    </sp_widget>
+</record_update>

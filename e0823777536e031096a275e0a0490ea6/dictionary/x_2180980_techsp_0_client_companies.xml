@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="a2c5b33f536e031096a275e0a0490ed4" label="client companies" max_length="40" name="x_2180980_techsp_0_client_companies" type="collection">
+        <element label="primary contact person" max_length="32" name="primary_contact_person" reference="sys_user" type="reference"/>
+        <element choice="1" label="company size" max_length="40" name="company_size" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="large" sequence="2" value="large"/>
+                <element inactive_on_update="false" label="Small" sequence="0" value="small"/>
+                <element inactive_on_update="false" label="medium" sequence="1" value="medium"/>
+            </choice>
+        </element>
+        <element label="active" max_length="40" name="active" type="boolean"/>
+        <element label="industry type" max_length="40" name="industry_type" type="string"/>
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="office address" max_length="40" name="office_address" type="string"/>
+        <element label="Company name" max_length="40" name="company_name" type="string"/>
+        <index name="index">
+            <element name="primary_contact_person"/>
+        </index>
+    </element>
+</database>

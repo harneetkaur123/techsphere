@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_2180980_techsp_0.endDate</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>endDate</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var endDate = Class.create();
+endDate.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+
+    end: function() {
+		var obj = {};
+        var date = this.getParameter('sysparm_endDate');
+        var contract = this.getParameter('sysparm_contract_endDate');
+
+        var gr = new GlideRecord('x_2180980_techsp_0_contracts');
+
+        if (gr.get(contract)) {
+            var endDate = gr.getValue('end_date');
+        }
+        var ed = new GlideDate();
+        ed.setValue(date);
+        var contractEndDate = new GlideDate();
+        contractEndDate.setValue(endDate);
+		if(contractEndDate.compareTo(ed)< 0 ){
+			obj.value = 'true';
+			obj.date = endDate;
+		}
+		else{
+			obj.value = 'false';
+		}
+		return JSON.stringify(obj);
+		
+    },
+
+    type: 'endDate'
+});]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-21 07:38:55</sys_created_on>
+        <sys_id>8438d49a53b2c35096a275e0a0490e38</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>endDate</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sys_script_include_8438d49a53b2c35096a275e0a0490e38</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-21 09:12:13</sys_updated_on>
+    </sys_script_include>
+</record_update>

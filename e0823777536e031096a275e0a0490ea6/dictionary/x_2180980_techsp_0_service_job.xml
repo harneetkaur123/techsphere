@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="ab6248c453fe031096a275e0a0490e43" label="service job" max_length="40" name="x_2180980_techsp_0_service_job" type="collection">
+        <element label="total cost" max_length="20" name="total_cost" type="currency"/>
+        <element label="reason" max_length="40" name="reason" type="string"/>
+        <element label="complete" max_length="255" name="complete" type="boolean"/>
+        <element label="End Date" max_length="255" name="end_date" type="glide_date"/>
+        <element label="work order" max_length="32" name="work_order" reference="x_2180980_techsp_0_work_orders" type="reference"/>
+        <element label="End Date" max_length="255" name="end_dat0" type="glide_date"/>
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="inventory" max_length="32" name="inventory" reference="x_2180980_techsp_0_inventory" type="reference"/>
+        <element choice="1" label="status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="In progress" sequence="0" value="In progress"/>
+                <element inactive_on_update="false" label="Complete" sequence="3" value="Complete"/>
+                <element inactive_on_update="false" label="On Hold" sequence="2" value="On Hold"/>
+                <element inactive_on_update="false" label="New" sequence="1" value="New"/>
+            </choice>
+        </element>
+        <element label="Quantity used" mandatory="true" max_length="40" name="quantity_used" type="string"/>
+        <element calculation="(function calculatedFieldValue(current) {&#13;&#10;&#13;&#10;   &#13;&#10;    // return the calculated value&#13;&#10;&#13;&#10;})(current);" label="Unit price" max_length="40" name="unit_price" type="currency"/>
+        <index name="index">
+            <element name="inventory"/>
+        </index>
+        <index name="index2">
+            <element name="work_order"/>
+        </index>
+    </element>
+</database>

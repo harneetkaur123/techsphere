@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_2180980_techsp_0_work_orders</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition table="x_2180980_techsp_0_work_orders">state=3^stripe_payment_idISEMPTY^EQ<item display_value="Closed Complete" endquery="false" field="state" goto="false" newquery="false" operator="=" or="false" value="3"/>
+            <item endquery="false" field="stripe_payment_id" goto="false" newquery="false" operator="ISEMPTY" or="false" value=""/>
+            <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </filter_condition>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>stripe price retrival</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+
+	// Add your code here
+	
+ try { 
+	var value = parseFloat(current.amount);
+	var amount = Math.floor(value*100);
+ var r = new sn_ws.RESTMessageV2('x_2180980_techsp_0.Stripe outbound', 'payment id');
+ r.setStringParameterNoEscape('currencyCode', current.amount.getCurrencyCode());
+ r.setStringParameterNoEscape('workOrder', current.getValue('number'));
+ r.setStringParameterNoEscape('value', amount );
+
+ var response = r.execute();
+ var responseBody = response.getBody();
+
+ var data = JSON.parse(responseBody);
+ current.stripe_payment_id = data.id;
+ current.stripe_payment_link = data.url;
+ current.payment_status = 'Payment Pending';
+  current.setWorkflow(false);
+   current.update();
+   gs.eventQueue('x_2180980_techsp_0.payment slip',current,current.stripe_payment_link);
+ var httpStatus = response.getStatusCode();
+}
+catch(ex) {
+ var message = ex.message;
+}
+
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-11 08:49:12</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>c9ae24c9535fc71096a275e0a0490ec6</sys_id>
+        <sys_mod_count>11</sys_mod_count>
+        <sys_name>stripe price retrival</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sys_script_c9ae24c9535fc71096a275e0a0490ec6</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-09-15 12:43:42</sys_updated_on>
+        <template/>
+        <when>async_always</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=c9ae24c9535fc71096a275e0a0490ec6"/>
+</record_update>

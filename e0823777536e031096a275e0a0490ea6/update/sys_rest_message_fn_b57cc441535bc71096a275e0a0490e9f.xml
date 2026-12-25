@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_rest_message_fn">
+    <sys_rest_message_fn action="INSERT_OR_UPDATE">
+        <authentication_type>inherit_from_parent</authentication_type>
+        <basic_auth_password/>
+        <basic_auth_profile/>
+        <basic_auth_user/>
+        <content>{&#13;
+ "properties": {&#13;
+    "firstname": "${firstname}",&#13;
+    "email": "${email}",&#13;
+    "lastname":"${lastname}",&#13;
+    "phone":"${phone}"&#13;
+  }&#13;
+}</content>
+        <function_name>patch</function_name>
+        <http_method>patch</http_method>
+        <lock>false</lock>
+        <oauth2_profile/>
+        <protocol_name/>
+        <qualified_name>hubspot outbound [ patch ]</qualified_name>
+        <rest_endpoint>https://api.hubapi.com/crm/v3/objects/contacts/${id}</rest_endpoint>
+        <rest_message display_value="hubspot outbound">8b81607c53db471096a275e0a0490ee7</rest_message>
+        <sys_class_name>sys_rest_message_fn</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-11 06:05:55</sys_created_on>
+        <sys_id>b57cc441535bc71096a275e0a0490e9f</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>patch</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sys_rest_message_fn_b57cc441535bc71096a275e0a0490e9f</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-09-11 06:14:58</sys_updated_on>
+        <use_auth_mid_server/>
+        <use_basic_auth>false</use_basic_auth>
+        <use_mid_server/>
+        <use_mutual_auth>false</use_mutual_auth>
+    </sys_rest_message_fn>
+</record_update>

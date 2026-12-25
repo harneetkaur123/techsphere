@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="cab_definition">
+    <cab_definition action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <auto_add_agenda_decisions>false</auto_add_agenda_decisions>
+        <auto_add_changes>true</auto_add_changes>
+        <board_groups/>
+        <board_members/>
+        <cab_type>normal</cab_type>
+        <cal_type/>
+        <calendar_name>harneet</calendar_name>
+        <change_condition table="change_request">cab_required=true^EQ<item endquery="false" field="cab_required" goto="false" newquery="false" operator="=" or="false" value="true"/>
+            <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </change_condition>
+        <complete_preapproved_changes>false</complete_preapproved_changes>
+        <conference_details/>
+        <create_meetings_for>90</create_meetings_for>
+        <delegates/>
+        <description/>
+        <document/>
+        <document_key/>
+        <ignore_change_date_range>false</ignore_change_date_range>
+        <is_legacy_schedule>true</is_legacy_schedule>
+        <label>harneet</label>
+        <locations/>
+        <manager display_value="">9ee1b13dc6112271007f9d0efdb69cd0</manager>
+        <name>harneet</name>
+        <notification_lead_time>5</notification_lead_time>
+        <organizer display_value="">6816f79cc0a8016401c5a33be04be441</organizer>
+        <parent/>
+        <plural_label/>
+        <read_only>false</read_only>
+        <sys_class_name>cab_definition</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-22 16:23:35</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>5813211a5300d3d496a275e0a0490eb7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>harneet</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>cab_definition_5813211a5300d3d496a275e0a0490eb7</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-22 16:23:35</sys_updated_on>
+        <table_name>change_request</table_name>
+        <time_per_agenda_item>1970-01-01 00:02:00</time_per_agenda_item>
+        <time_zone>America/Los_Angeles</time_zone>
+        <type/>
+    </cab_definition>
+</record_update>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_2180980_techsp_0.technician</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>technician</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var technician = Class.create();
+technician.prototype = {
+    initialize: function() {},
+    tech: function(current) {
+        var id = [];
+        var cat = current.getValue('category');
+        var priority = current.getValue('priority');
+        var group = new GlideRecord('sys_user_group');
+        group.addQuery('name', cat);
+        group.query();
+
+        var gr = new GlideRecord('sys_user_grmember');
+
+        if (group.next()) {
+            gr.addQuery('group', group.getUniqueValue());
+            gr.query();
+            while (gr.next()) {
+                // count = abc(gr.user.getValue());
+                // if (count < 3) {
+                //     id.push(gr.user.getValue());
+                // }
+
+                 
+            if (priority == 1) {
+                var work = new GlideRecord('x_2180980_techsp_0_work_orders');
+                work.addQuery('assigne_a_technician', gr.user.getValue());
+                var q = work.addQuery('state', 1);
+                q.addOrCondition('state', 2);
+                work.query();
+                var count = 0;
+                while (work.next()) {
+                    count++;
+                }
+				if(count < 3){
+					id.push(gr.user.getValue());
+				}
+            }
+			else{
+				id.push(gr.user.getValue());
+			}
+
+        }
+
+
+        // function abc(val) {
+
+
+        //     if (priority == 1) {
+        //         var work = new GlideRecord('x_2180980_techsp_0_work_orders');
+        //         work.addQuery('assigne_a_technician', val);
+        //         var q = work.addQuery('state', 1);
+        //         q.addOrCondition('state', 2);
+        //         work.query();
+        //         var count = 0;
+        //         while (work.next()) {
+        //             count++;
+        //         }
+        //         return count;
+        //     }
+        }
+
+        return 'sys_idIN' + id.join(',');
+    },
+    type: 'technician'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-25 06:51:59</sys_created_on>
+        <sys_id>5263782b53b64f5096a275e0a0490e58</sys_id>
+        <sys_mod_count>22</sys_mod_count>
+        <sys_name>technician</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sys_script_include_5263782b53b64f5096a275e0a0490e58</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-25 08:25:13</sys_updated_on>
+    </sys_script_include>
+</record_update>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {  /* widget controller */  var c = this;};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.info-box { width: 400px; padding: 20px; border: 1px solid #ddd; border-radius: 10px; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); } .info-box h2 { margin: 0 0 15px 0; font-size: 22px; } .info-box p { margin: 0; font-size: 15px; line-height: 1.6; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>template_testing</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>template testing</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* populate the 'data' object */
+  /* e.g., data.table = $sp.getValue('table'); */
+ data.table = $sp.getParameter('table');
+	data.id = $sp.getParameter('sys_id');
+	var gr = new GlideRecord(data.table);
+	if(gr.get(data.id)){
+		data.number = gr.getValue('number');
+	}
+	data.title = $sp.getValue('title');
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-15 16:40:05</sys_created_on>
+        <sys_id>6b3443d65353c35096a275e0a0490e47</sys_id>
+        <sys_mod_count>15</sys_mod_count>
+        <sys_name>template testing</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sp_widget_6b3443d65353c35096a275e0a0490e47</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-09-16 07:10:08</sys_updated_on>
+        <template><![CDATA[<div>
+<!-- your widget template -->
+  <div ng-if="data.table == 'incident'" ng-include="'incident.html'"> </div>
+    <div ng-if="data.table == 'change_task'" ng-include='"change.html"'> </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>6b3443d65353c35096a275e0a0490e47</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-15 16:40:05</sys_created_on>
+        <sys_id>ef3483d65353c35096a275e0a0490eb5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-09-15 16:40:05</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

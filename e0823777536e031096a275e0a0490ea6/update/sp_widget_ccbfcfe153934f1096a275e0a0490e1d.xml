@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function(spModal) {
+  /* widget controller */
+  var c = this;
+	c.open= function (id,action){
+		if(action == 'open'){
+		  spModal.open({
+				title:"record details",
+				widget:"widget-form",
+				widgetInput:{sys_id:id,table:c.data.table}
+			}).then(function(){
+				alert('popup close');
+			})
+		}else{
+			
+			var opt = {
+				"title":"please confirm",
+				"message":"<p> Hi <b>please confirm </b> do you want to close this record</p>",
+				"buttons":[{
+					label:'close',
+					value:'close',
+					'class':'close-popup'
+				},{
+					label:'close-popup',
+					value:'close-popup',
+					primary:true
+				}]
+			}
+			spModal.open(opt).then(function(ans){
+				
+				if(ans.value == 'close'){
+					    c.data.currentIncident =id;
+			c.server.update().then(function(){
+				c.data.currentIncident="";
+			})
+				}
+				
+			})
+  
+		}
+	}
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.table-container {
+  margin: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* Style the table */
+table {
+  width: 100%;
+  border-collapse: collapse; /* Merges cell borders into a single clean line */
+  margin-top: 15px;          /* Adds space above the table */
+}
+
+/* Add borders and internal padding to cells */
+th, td {
+  border: 1px solid #ccc;
+  padding: 12px;             /* Adds space inside the cells */
+  text-align: left;
+}
+
+/* Optional: Make the header stand out */
+th {
+  background-color: #f4f4f4;
+}</css>
+        <data_table>sp_instance_table</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list>filter,table,title,short_description</field_list>
+        <has_preview>true</has_preview>
+        <id>record_details</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>record details</name>
+        <option_schema>[{"hint":"color","name":"title_color","section":"Presentation","default_value":"red","label":"title color","type":"string"},{"hint":"color","name":"sd_color","section":"Presentation","default_value":"blue","label":"sd_color","type":"string"}]</option_schema>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* populate the 'data' object */
+  /* e.g., data.table = $sp.getValue('table'); */
+	var table = $sp.getValue('table');
+	var filter = $sp.getValue('filter');
+	data.table = table;
+	data.title = $sp.getValue('title');
+	data.sd = $sp.getValue('short_description');
+	if(input && input.currentIncident){
+		var gr = new GlideRecord(table);
+		if(gr.get(input.currentIncident)){
+			 gr.setValue('state',6);
+			gr.update();
+		}
+	}
+   data.inc = [];
+	var grUser = new GlideRecord(table);
+	 grUser.addEncodedQuery(filter);
+	 grUser.query();
+	
+	while(grUser.next()){
+		var json = {};
+		 json.num = grUser.getValue('number');
+		json.sd=grUser.getValue('short_description');
+		json.id = grUser.getValue('sys_id');
+		json.key = grUser.getDisplayValue('state');
+		data.inc.push(json);
+	}
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-13 09:35:58</sys_created_on>
+        <sys_id>ccbfcfe153934f1096a275e0a0490e1d</sys_id>
+        <sys_mod_count>52</sys_mod_count>
+        <sys_name>record details</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sp_widget_ccbfcfe153934f1096a275e0a0490e1d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-09-16 07:35:14</sys_updated_on>
+        <template><![CDATA[<div class="table-container">
+<!-- your widget template -->
+  <h1 style="color:{{options.title_color}}">{{data.title}}</h1>
+   <p style="color:{{options.sd_color}}">{{data.sd}}</p>
+  <table border="1px" >
+     <tr>
+       <th>number</th>
+       <th>short Description</th>
+       <th>state</th>
+       <th>button</th>
+    </tr>
+    <tr ng-repeat="key in data.inc">
+      <td><a href='https://dev444840.service-now.com/pt?id=my_task'>{{key.num}}</a></td>
+      <td>{{key.sd}}</td>
+      <td>{{key.key}}</td>
+      <td><button ng-click="c.open(key.id,'open')">open incident</button><button ng-click="c.open(key.id,'close')">close incident</button></td>
+    </tr>
+  </table>
+</div>]]></template>
+    </sp_widget>
+</record_update>

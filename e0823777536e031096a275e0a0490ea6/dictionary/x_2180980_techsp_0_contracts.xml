@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="fe4ebb7f53ae031096a275e0a0490e12" label="Contracts" max_length="40" name="x_2180980_techsp_0_contracts" type="collection">
+        <element label="short description" max_length="40" name="short_description" type="string"/>
+        <element label="company" max_length="32" name="company" reference="x_2180980_techsp_0_client_companies" type="reference"/>
+        <element choice="1" label="level of service agreed" max_length="40" name="level_of_service_agreed" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Silver" sequence="1" value="silver"/>
+                <element inactive_on_update="false" label="Gold" sequence="0" value="gold"/>
+                <element inactive_on_update="false" label="Bronze" sequence="2" value="bronze"/>
+            </choice>
+        </element>
+        <element label="End date" max_length="40" name="end_date" type="glide_date"/>
+        <element label="contract name" max_length="40" name="contract_name" type="string"/>
+        <element label="Start date" max_length="40" name="start_date" type="glide_date"/>
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element choice="1" label="current status" max_length="40" name="current_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="terminated" sequence="3" value="terminated"/>
+                <element inactive_on_update="false" label="active" sequence="1" value="active"/>
+                <element inactive_on_update="false" label="expired" sequence="2" value="expired"/>
+                <element inactive_on_update="false" label="Draft" sequence="0" value="draft"/>
+            </choice>
+        </element>
+        <element label="value" max_length="40" name="value" type="string"/>
+        <element label="Overall Amount" max_length="20" name="overall_amount" type="currency"/>
+        <index name="index">
+            <element name="company"/>
+        </index>
+    </element>
+</database>

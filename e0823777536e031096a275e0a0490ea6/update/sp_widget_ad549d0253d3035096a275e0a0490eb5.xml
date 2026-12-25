@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function($scope,$rootScope,spUtil) {
+  /* widget controller */
+  var c = this;
+	$scope.state = '1';
+	
+	$rootScope.$on('broadcast1',function(event,data){
+		$scope.state=data;
+		var param = {'table':'task','filter':'assigned_to=5137153cc611227c000bbd1bd8cd2007^state='+$scope.state};
+		spUtil.get('widget-data-table',param).then(function(response){
+			c.data.list=response;
+		})
+	})
+	$rootScope.$on('data_table.click',function(event,data){
+								 var table = data.table;
+								 var id = data.sys_id;
+								 window.location.href='?id=form_custom&table='+table+'&sys_id'+id;
+								 })
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>scopereceiving</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>scopereceiving</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* populate the 'data' object */
+  /* e.g., data.table = $sp.getValue('table'); */
+	data.list=$sp.getWidget('widget-data-table',{'table':'task','filter':'assigned_to=5137153cc611227c000bbd1bd8cd2007^state=3'});
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-14 13:52:41</sys_created_on>
+        <sys_id>ad549d0253d3035096a275e0a0490eb5</sys_id>
+        <sys_mod_count>27</sys_mod_count>
+        <sys_name>scopereceiving</sys_name>
+        <sys_package display_value="techspheree pvt" source="x_2180980_techsp_0">e0823777536e031096a275e0a0490ea6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="techspheree pvt">e0823777536e031096a275e0a0490ea6</sys_scope>
+        <sys_update_name>sp_widget_ad549d0253d3035096a275e0a0490eb5</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-09-16 06:36:35</sys_updated_on>
+        <template><![CDATA[<div>
+<!-- your widget template -->
+ <h1 style="background-color:red">
+     data : {{state}}
+  </h1>
+  <sp-widget widget="data.list"></sp-widget>
+ 
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>ad549d0253d3035096a275e0a0490eb5</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-09-14 13:52:41</sys_created_on>
+        <sys_id>21549d0253d3035096a275e0a0490eba</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-09-14 13:52:41</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>
